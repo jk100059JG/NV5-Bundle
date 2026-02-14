@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0D9488" />
+  <title>NIV-5 Care Bundle</title>
+  <style>
+    :root{
+      --bg: #f4fbfa;
+      --card: #ffffff;
+      --text: #0b1220;
+      --muted:#45616b;
+      --border: rgba(15,118,110,.18);
+      --brand:#0D9488;
+      --brand2:#0f766e;
+      --shadow: 0 8px 30px rgba(2,6,23,.08);
+      --shadow2: 0 2px 10px rgba(2,6,23,.06);
+      --radius: 18px;
+      --max: 980px;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+    *{box-sizing:border-box}
+    body{margin:0; font-family:var(--sans); color:var(--text); background: radial-gradient(1200px 600px at 20% 0%, #e6fffb 0%, transparent 50%) , var(--bg); }
+    .wrap{max-width:var(--max); margin:0 auto; padding:18px 16px;}
+    header{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter: blur(10px);
+      background: rgba(255,255,255,.75);
+      border-bottom: 1px solid var(--border);
+    }
+    .top{display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap;}
+    .brand{display:flex; gap:12px; align-items:center;}
+    .logo{
+      width:46px; height:46px; border-radius:16px;
+      background: linear-gradient(135deg, #ccfbf1, #99f6e4);
+      display:grid; place-items:center;
+      font-weight:900; color:#064e3b;
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+    }
+    .logo img{width:100%; height:100%; object-fit:cover; display:none;}
+    h1{margin:0; font-size:18px;}
+    .subtitle{color:var(--muted); font-size:13px;}
+    .actions{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+    button{
+      border: 1px solid rgba(2,6,23,.08);
+      background:#fff;
+      padding:10px 12px;
+      border-radius:14px;
+      cursor:pointer;
+      font-weight:700;
+      box-shadow: var(--shadow2);
+    }
+    button.primary{
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      color:#fff;
+      border:0;
+    }
+    button.danger{
+      border:1px solid rgba(185,28,28,.18);
+      color:#b91c1c;
+      background: rgba(254,242,242,.9);
+    }
+    main{padding-bottom:20px;}
+    .card{
+      background: rgba(255,255,255,.92);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card-head{padding:14px 16px; display:flex; justify-content:space-between; gap:12px; align-items:center;}
+    .small{color:var(--muted); font-size:12.5px;}
+    .progress{display:flex; align-items:center; gap:10px; color:var(--muted); font-size:13px; white-space:nowrap;}
+    .bar{width:180px; height:10px; border-radius:999px; background:#e6fffb; border:1px solid rgba(13,148,136,.25); overflow:hidden;}
+    .bar > div{height:100%; width:0%; background: linear-gradient(135deg, var(--brand), var(--brand2));}
+    .meta{padding:0 16px 14px 16px; display:flex; gap:10px; flex-wrap:wrap;}
+    .pill{padding:6px 10px; border-radius:999px; background:#fff; border:1px solid rgba(2,6,23,.08); color:var(--muted); font-size:12.5px;}
+    .grid{margin-top:12px; display:grid; grid-template-columns:1fr; gap:12px;}
+    details{
+      background: rgba(255,255,255,.96);
+      border:1px solid rgba(2,6,23,.06);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+    }
+    summary{
+      list-style:none; cursor:pointer;
+      padding:14px 14px;
+      display:flex; justify-content:space-between; gap:12px; align-items:flex-start;
+    }
+    summary::-webkit-details-marker{display:none;}
+    .left{display:flex; gap:12px; align-items:flex-start;}
+    .num{
+      width:30px; height:30px; border-radius:12px;
+      background: rgba(13,148,136,.10);
+      border: 1px solid rgba(13,148,136,.25);
+      display:grid; place-items:center;
+      font-weight:900; color: var(--brand2);
+      flex:0 0 auto;
+    }
+    .ttl b{display:block; font-size:15px;}
+    .ttl span{display:block; color:var(--muted); font-size:13px; margin-top:2px;}
+    .chev{color:var(--muted); padding-top:3px; transition: transform .18s ease;}
+    details[open] .chev{transform: rotate(180deg);}
+    .content{
+      padding:0 14px 14px 56px;
+      animation: fadeIn .18s ease;
+    }
+    @keyframes fadeIn{from{opacity:.0; transform: translateY(-3px);} to{opacity:1; transform:none;}}
+    .check{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:10px 10px;
+      border-radius:14px;
+      border:1px solid rgba(2,6,23,.08);
+      background:#fff;
+      margin-top:10px;
+    }
+    .check input{margin-top:2px; transform: scale(1.15);}
+    .hint{margin-top:10px; color:var(--muted); font-size:12.5px;}
+    .field{
+      display:flex; gap:8px; align-items:center;
+      padding:8px 10px; border-radius:14px;
+      border:1px solid rgba(2,6,23,.08);
+      background:#fff;
+      box-shadow: var(--shadow2);
+    }
+    .field input{border:0; outline:none; font-size:14px; width:220px;}
+    .kbd{font-family:var(--mono); font-size:12px; border:1px solid rgba(2,6,23,.12); padding:2px 6px; border-radius:8px; background:#fff;}
+    .footer{padding:16px; text-align:center; color:var(--muted); font-size:12.5px;}
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <div class="logo">
+          <span id="logoFallback">N5</span>
+          <img id="logoImg" alt="Logo" />
+        </div>
+        <div>
+          <h1>NIV-5 Care Bundle</h1>
+          <div class="subtitle">QR-friendly, no install • ticks saved on device</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <div class="field" title="Optional: label this device or ward (saved locally)">
+          <span class="small">Label:</span>
+          <input id="siteLabel" placeholder="e.g. Ward 12 / Hospital X" />
+        </div>
+        <button class="primary" id="expandAllBtn">Expand all</button>
+        <button id="collapseAllBtn">Collapse all</button>
+        <button class="danger" id="resetBtn">Reset ticks</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <b>Completion</b>
+          <div class="small">No patient data. Checklist state only.</div>
+        </div>
+        <div class="progress">
+          <span id="progressText">0/0</span>
+          <div class="bar"><div id="progressFill"></div></div>
+        </div>
+      </div>
+      <div class="meta">
+        <span class="pill">Tap a step to expand</span>
+        <span class="pill">Find: <span class="kbd">Ctrl</span> + <span class="kbd">F</span></span>
+        <span class="pill">Optional logo: add <span class="kbd">?logo=https://…/logo.png</span> once</span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <details data-step="1" class="step">
+        <summary>
+          <div class="left">
+            <div class="num">1</div>
+            <div class="ttl">
+              <b>Confirm indication & suitability</b>
+              <span>Make sure NIV is appropriate and the escalation plan is clear.</span>
+            </div>
+          </div>
+          <div class="chev">⌄</div>
+        </summary>
+        <div class="content">
+          <div class="check"><input type="checkbox" id="s1c1"><label for="s1c1"><b>Gas reviewed</b> (pH/PaCO₂) + clinical context supports acute NIV.</label></div>
+          <div class="check"><input type="checkbox" id="s1c2"><label for="s1c2"><b>Contraindications considered</b> and documented.</label></div>
+          <div class="check"><input type="checkbox" id="s1c3"><label for="s1c3"><b>Ceiling / ICU triggers</b> agreed and visible in the notes.</label></div>
+          <div class="hint">Swap the text to your exact NIV-5 wording — structure stays the same.</div>
+        </div>
+      </details>
+
+      <details data-step="2" class="step">
+        <summary>
+          <div class="left">
+            <div class="num">2</div>
+            <div class="ttl">
+              <b>Set up NIV correctly</b>
+              <span>Mask fit, initial settings, oxygen target, comfort.</span>
+            </div>
+          </div>
+          <div class="chev">⌄</div>
+        </summary>
+        <div class="content">
+          <div class="check"><input type="checkbox" id="s2c1"><label for="s2c1"><b>Mask fitted</b> with minimal leak; patient coached, upright.</label></div>
+          <div class="check"><input type="checkbox" id="s2c2"><label for="s2c2"><b>Settings documented</b> (IPAP/EPAP ± backup rate) + rationale.</label></div>
+          <div class="check"><input type="checkbox" id="s2c3"><label for="s2c3"><b>O₂ target set</b> and titrated safely (e.g. 88–92% if AHRF).</label></div>
+          <div class="hint">We can add a compact “settings ladder” panel if you want.</div>
+        </div>
+      </details>
+
+      <details data-step="3" class="step">
+        <summary>
+          <div class="left">
+            <div class="num">3</div>
+            <div class="ttl">
+              <b>Early reassessment</b>
+              <span>Repeat gas and adjust within your bundle timeframe.</span>
+            </div>
+          </div>
+          <div class="chev">⌄</div>
+        </summary>
+        <div class="content">
+          <div class="check"><input type="checkbox" id="s3c1"><label for="s3c1"><b>Repeat gas</b> planned/performed at the correct timepoint.</label></div>
+          <div class="check"><input type="checkbox" id="s3c2"><label for="s3c2"><b>Response assessed</b> (RR, comfort, leak, gas exchange) and settings adjusted.</label></div>
+          <div class="check"><input type="checkbox" id="s3c3"><label for="s3c3"><b>Non-response escalated</b> per criteria (senior/ICU).</label></div>
+        </div>
+      </details>
+
+      <details data-step="4" class="step">
+        <summary>
+          <div class="left">
+            <div class="num">4</div>
+            <div class="ttl">
+              <b>Deliver the package of care</b>
+              <span>Treat cause, ensure comfort, monitor complications.</span>
+            </div>
+          </div>
+          <div class="chev">⌄</div>
+        </summary>
+        <div class="content">
+          <div class="check"><input type="checkbox" id="s4c1"><label for="s4c1"><b>Cause treated</b> (COPD therapy / antibiotics if indicated / diuresis etc.).</label></div>
+          <div class="check"><input type="checkbox" id="s4c2"><label for="s4c2"><b>Comfort plan</b> (skin care, breaks, humidification if used, symptom control).</label></div>
+          <div class="check"><input type="checkbox" id="s4c3"><label for="s4c3"><b>Monitoring plan</b> and escalation triggers explicit.</label></div>
+        </div>
+      </details>
+
+      <details data-step="5" class="step">
+        <summary>
+          <div class="left">
+            <div class="num">5</div>
+            <div class="ttl">
+              <b>Plan beyond the first hours</b>
+              <span>Weaning, longer-term plan, documentation.</span>
+            </div>
+          </div>
+          <div class="chev">⌄</div>
+        </summary>
+        <div class="content">
+          <div class="check"><input type="checkbox" id="s5c1"><label for="s5c1"><b>Weaning plan</b> recorded (breaks/targets/overnight plan).</label></div>
+          <div class="check"><input type="checkbox" id="s5c2"><label for="s5c2"><b>Prevention considered</b> (smoking cessation, inhaler optimisation, OSA/OHS assessment etc.).</label></div>
+          <div class="check"><input type="checkbox" id="s5c3"><label for="s5c3"><b>Documentation complete</b> (indication, settings, response, escalation ceiling, review times).</label></div>
+        </div>
+      </details>
+    </section>
+
+    <div class="footer">
+      <b>Reminder:</b> this stores checklist state only on this device. Do not enter patient identifiers.
+    </div>
+  </div>
+</main>
+
+<script>
+  const KEY_PREFIX = "niv5_v1_";
+  const KEY_SITE = KEY_PREFIX + "siteLabel";
+  const KEY_CHECKS = KEY_PREFIX + "checks";
+  const KEY_OPEN = KEY_PREFIX + "openSteps";
+  const KEY_LOGO = KEY_PREFIX + "logoUrl";
+
+  const siteLabel = document.getElementById("siteLabel");
+  const resetBtn = document.getElementById("resetBtn");
+  const expandAllBtn = document.getElementById("expandAllBtn");
+  const collapseAllBtn = document.getElementById("collapseAllBtn");
+  const progressText = document.getElementById("progressText");
+  const progressFill = document.getElementById("progressFill");
+
+  const logoImg = document.getElementById("logoImg");
+  const logoFallback = document.getElementById("logoFallback");
+
+  function qsa(sel, root=document){ return Array.from(root.querySelectorAll(sel)); }
+  function loadJson(key, fallback){
+    try{ const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+    catch(e){ return fallback; }
+  }
+  function saveJson(key, value){ localStorage.setItem(key, JSON.stringify(value)); }
+
+  // Optional logo (set once)
+  (function initLogo(){
+    const url = new URL(window.location.href);
+    const logo = url.searchParams.get("logo") || localStorage.getItem(KEY_LOGO);
+    if(logo){
+      localStorage.setItem(KEY_LOGO, logo);
+      logoImg.src = logo;
+      logoImg.style.display = "block";
+      if(logoFallback) logoFallback.style.display = "none";
+    }
+  })();
+
+  // Site label
+  siteLabel.value = localStorage.getItem(KEY_SITE) || "";
+  siteLabel.addEventListener("input", () => localStorage.setItem(KEY_SITE, siteLabel.value));
+
+  const allChecks = qsa('input[type="checkbox"]');
+  const savedChecks = loadJson(KEY_CHECKS, {});
+  allChecks.forEach(cb => {
+    if(savedChecks[cb.id] === true) cb.checked = true;
+    cb.addEventListener("change", () => {
+      const next = loadJson(KEY_CHECKS, {});
+      next[cb.id] = cb.checked;
+      saveJson(KEY_CHECKS, next);
+      updateProgress();
+    });
+  });
+
+  const allDetails = qsa('details[data-step]');
+  const savedOpen = loadJson(KEY_OPEN, {});
+  allDetails.forEach(d => {
+    const k = d.getAttribute("data-step");
+    if(savedOpen[k] === true) d.open = true;
+    d.addEventListener("toggle", () => {
+      const next = loadJson(KEY_OPEN, {});
+      next[k] = d.open;
+      saveJson(KEY_OPEN, next);
+    });
+  });
+
+  expandAllBtn.addEventListener("click", () => {
+    allDetails.forEach(d => d.open = true);
+    const next = {};
+    allDetails.forEach(d => next[d.getAttribute("data-step")] = true);
+    saveJson(KEY_OPEN, next);
+  });
+
+  collapseAllBtn.addEventListener("click", () => {
+    allDetails.forEach(d => d.open = false);
+    const next = {};
+    allDetails.forEach(d => next[d.getAttribute("data-step")] = false);
+    saveJson(KEY_OPEN, next);
+  });
+
+  resetBtn.addEventListener("click", () => {
+    if(!confirm("Reset all ticks on this device?")) return;
+    localStorage.removeItem(KEY_CHECKS);
+    allChecks.forEach(cb => cb.checked = false);
+    updateProgress();
+  });
+
+  function updateProgress(){
+    const total = allChecks.length;
+    const done = allChecks.filter(c => c.checked).length;
+    progressText.textContent = `${done}/${total}`;
+    const pct = total ? Math.round((done/total)*100) : 0;
+    progressFill.style.width = pct + "%";
+  }
+  updateProgress();
+</script>
+</body>
+</html>
